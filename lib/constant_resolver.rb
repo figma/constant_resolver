@@ -88,7 +88,7 @@ class ConstantResolver
         const_name = "#{default_ns}::#{const_name}" unless default_ns == "Object"
         existing_entry = @file_map[const_name]
 
-        if existing_entry
+        if existing_entry && existing_entry != root_relative_path
           duplicate_files[const_name] ||= [existing_entry]
           duplicate_files[const_name] << root_relative_path
         end
